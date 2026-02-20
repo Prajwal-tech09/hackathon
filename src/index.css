@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   UI REDESIGN - NAVY + CYAN COLOR SCHEME
+   Colors: #0A1929 (Dark Navy) + #00D9FF (Cyan) + White
+   ============================================ */
+
+@layer base {
+  :root {
+    /* === DEFAULT (DARK MODE) === */
+    --background: 210 50% 12%;           /* #101d2d */
+    --foreground: 0 0% 100%;             /* #ffffff */
+
+    --card: 210 50% 12%;                 /* #101d2d */
+    --card-foreground: 0 0% 100%;        /* #ffffff */
+
+    --popover: 210 50% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 180 94% 20%;              /* #045c61 */
+    --primary-foreground: 0 0% 100%;     /* #ffffff */
+
+    --secondary: 210 50% 16%;            /* Slightly lighter dark */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 50% 16%;
+    --muted-foreground: 0 0% 85%;
+
+    --accent: 180 94% 20%;               /* #045c61 */
+    --accent-foreground: 0 0% 100%;
+
+    --border: 180 94% 20%;               /* #045c61 */
+    --input: 210 50% 16%;
+    --ring: 180 94% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --radius: 0.75rem;
+
+    /* === GRADIENTS === */
+    --gradient-bg: linear-gradient(135deg, #101d2d 0%, #0a1419 50%, #101d2d 100%);
+    --gradient-card: linear-gradient(145deg, rgba(4, 92, 97, 0.1), rgba(16, 29, 45, 0.9));
+    --gradient-primary: linear-gradient(135deg, #045c61, #034a4e);
+    --gradient-overlay: linear-gradient(180deg, rgba(4, 92, 97, 0.05), transparent);
+
+    /* === SHADOWS === */
+    --shadow-sm: 0 2px 8px rgba(4, 92, 97, 0.1);
+    --shadow-md: 0 4px 16px rgba(4, 92, 97, 0.15);
+    --shadow-lg: 0 8px 32px rgba(4, 92, 97, 0.2);
+    --shadow-glow: 0 0 24px rgba(4, 92, 97, 0.3);
+
+    /* === TYPOGRAPHY === */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* === LIGHT MODE === */
+  .light {
+    --background: 0 0% 98%;              /* Light gray background */
+    --foreground: 210 50% 12%;           /* Dark text */
+
+    --card: 0 0% 100%;                   /* White cards */
+    --card-foreground: 210 50% 12%;      /* Dark text on cards */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 12%;
+
+    --primary: 180 94% 20%;              /* Keep teal accent */
+    --primary-foreground: 0 0% 100%;     /* White text on teal */
+
+    --secondary: 0 0% 95%;               /* Light gray */
+    --secondary-foreground: 210 50% 12%;
+
+    --muted: 0 0% 95%;
+    --muted-foreground: 210 50% 40%;
+
+    --accent: 180 94% 20%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 180 94% 85%;               /* Lighter teal borders */
+    --input: 0 0% 96%;
+    --ring: 180 94% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* === LIGHT MODE GRADIENTS === */
+    --gradient-bg: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #f8f9fa 100%);
+    --gradient-card: linear-gradient(145deg, rgba(4, 92, 97, 0.05), rgba(255, 255, 255, 0.9));
+    --gradient-overlay: linear-gradient(180deg, rgba(4, 92, 97, 0.02), transparent);
+
+    /* === LIGHT MODE SHADOWS === */
+    --shadow-sm: 0 2px 8px rgba(4, 92, 97, 0.08);
+    --shadow-md: 0 4px 16px rgba(4, 92, 97, 0.12);
+    --shadow-lg: 0 8px 32px rgba(4, 92, 97, 0.15);
+    --shadow-glow: 0 0 24px rgba(4, 92, 97, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html:not(.light) {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-attachment: fixed;
+  }
+
+  /* Dark mode background */
+  body:not(.light) {
+    background: #101d2d;
+    background-image: var(--gradient-bg);
+  }
+
+  /* Light mode background */
+  body.light {
+    background: hsl(var(--background));
+    background-image: var(--gradient-bg);
+  }
+
+  /* === SCROLLBAR === */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.8);
+  }
+}
+
+@layer utilities {
+  /* === GLASS EFFECTS === */
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid hsl(var(--border));
+    box-shadow: var(--shadow-md);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: hsl(var(--primary));
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* === GRADIENT BACKGROUND === */
+  .gradient-bg {
+    background: var(--gradient-bg);
+  }
+
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  /* === BUTTONS === */
+  .btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover {
+    background: hsl(var(--primary) / 0.9);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: hsl(var(--foreground));
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1.5px solid hsl(var(--border));
+  }
+
+  .btn-secondary:hover {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary));
+    transform: translateY(-1px);
+  }
+
+  /* === GLOW EFFECTS === */
+  .glow-teal {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+
+  .glow-teal-strong {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.6);
+  }
+
+  /* === PULSE ANIMATION === */
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { 
+      opacity: 1;
+      box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
+    }
+    50% { 
+      opacity: 0.5;
+      box-shadow: 0 0 16px hsl(var(--primary) / 0.8);
+    }
+  }
+
+  /* === FADE IN ANIMATIONS === */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* === STAGGER CHILDREN === */
+  .stagger-children > * {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* === HOVER SCALE === */
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  /* === AMBIENT GLOW === */
+  .ambient-glow-teal {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.15), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(60px);
+  }
+
+  /* === BORDER GLOW === */
+  .border-glow {
+    position: relative;
+  }
+
+  .border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, hsl(var(--primary)), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .border-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* === TEXT GRADIENT === */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--primary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* === SMOOTH TRANSITIONS === */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
